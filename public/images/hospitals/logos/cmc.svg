@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none">
+  <rect x="6" y="8" width="48" height="48" rx="12" fill="#1B4F72"/>
+  <path d="M26 18h8v10h10v8H34v10h-8V36H16v-8h10V18z" fill="#FFFFFF"/>
+  <text x="66" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="22" letter-spacing="0.5" fill="#1B4F72">CMC</text>
+  <text x="66" y="51" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.4" fill="#2E6F95">VELLORE</text>
+</svg>

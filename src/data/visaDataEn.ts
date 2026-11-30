@@ -303,6 +303,27 @@ export const VISA_SERVICES_EN: VisaService[] = [
     ]
   },
   {
+    id: 'doctor-appointment',
+    title: 'Doctor Appointment',
+    category: 'Hospital & Invitation Letter',
+    image: '/images/services/medical-visa.jpg',
+    description: 'Fast specialist doctor appointments, official hospital invitation letters, and AYUSH letters from India’s top hospitals including CMC Vellore, Apollo, Fortis, Medanta, Narayana, and Desun.',
+    price: 'Fast Track',
+    per: '/ hospital & dept. based',
+    waText: 'Hello Processing Hub, I want to book an Indian Hospital Doctor Appointment & Medical Visa Invitation Letter.',
+    documents: [
+      'Clear photo or PDF of the patient passport bio page',
+      'Attendant passport copy (up to 4 attendants, if applicable)',
+      'Preferred Indian hospital, branch, and medical department',
+      'Recent prescription or medical report (if available)',
+      'Patient mobile/WhatsApp number and full address'
+    ],
+    specialNotes: [
+      'Verified doctor appointment and invitation letter coordination across 16+ top Indian hospitals including CMC Vellore, Apollo, Fortis, Medanta, Narayana & Desun',
+      'Submit patient details and passport directly through our Medical Invitation Desk for fast confirmation'
+    ]
+  },
+  {
     id: 'mofa-notary-translation',
     title: 'Notary & Document Translation',
     category: 'Documentation & Translation',
@@ -918,6 +939,36 @@ export const HOSPITALS_EN: Hospital[] = [
       'Led by the country foremost senior professors and surgeons'
     ],
     description: 'India premier national medical institute and apex referral center for intricate, long-term, and rare clinical treatments.',
+    ayushSupport: true
+  },
+  {
+    id: 'cmc-vellore',
+    name: 'CMC Hospital – Christian Medical College, Vellore',
+    location: 'Ida Scudder Road, Vellore (Chennai–Vellore), Tamil Nadu',
+    city: 'Vellore / Chennai',
+    image: '/images/hospitals/facades/cmc-vellore.jpg',
+    logo: 'CMC',
+    logoUrl: '/images/hospitals/logos/cmc.svg',
+    brandColor: '#1B4F72',
+    rotate: '0deg',
+    specialties: [
+      'Hematology & Bone Marrow Transplant',
+      'Neurology & Neurosurgery',
+      'Cardiology & Cardiac Surgery',
+      'Oncology & Cancer Care',
+      'Gastroenterology & Hepatology',
+      'Nephrology, Urology & Kidney Transplant',
+      'Orthopedics & Spine Surgery',
+      'Pediatrics & Pediatric Surgery',
+      'Rare & Complex Disease Diagnosis'
+    ],
+    departments: ['Hematology', 'Neurology', 'Cardiology', 'Oncology', 'Gastroenterology', 'Nephrology', 'Urology', 'Organ Transplant', 'Orthopedics', 'Pediatrics'],
+    highlights: [
+      'Over 125 years of legacy as one of India highest-ranked tertiary teaching hospitals',
+      'World-renowned for affordable bone marrow transplants, neurosciences, and complex diagnosis',
+      'Dedicated Main Town Campus in Vellore and modern Super-Specialty Campus at Ranipet'
+    ],
+    description: 'Located in Vellore (approx. 135 km from Chennai), Christian Medical College (CMC) is one of the most trusted hospitals for Bangladeshi patients, renowned across South Asia for accurate diagnosis, ethical care, and highly affordable specialist treatment.',
     ayushSupport: true
   }
 ];

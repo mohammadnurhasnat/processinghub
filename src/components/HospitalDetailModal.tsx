@@ -11,7 +11,7 @@ import {
   CalendarCheck2, 
   ShieldCheck,
   Plane,
-  IndianRupee
+  Banknote
 } from 'lucide-react';
 import { Hospital } from '../types';
 import { CONFIG } from '../config';
@@ -189,8 +189,8 @@ export const HospitalDetailModal: React.FC<HospitalDetailModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E5E0D4] space-y-2">
               <h4 className="text-xs font-bold text-[#1E2519] flex items-center gap-1.5">
-                <IndianRupee className="w-3.5 h-3.5 text-[#2E7D32]" />
-                {t('আনুমানিক চিকিৎসা খরচের ধারণা', 'Indicative Treatment Cost Range')}
+                <Banknote className="w-3.5 h-3.5 text-[#2E7D32]" />
+                {t('আনুমানিক চিকিৎসা খরচ (বাংলাদেশি টাকায়)', 'Indicative Treatment Cost (BDT ৳)')}
               </h4>
               <div className="text-[11.5px] text-[#3D4737] space-y-1 leading-snug">
                 <div>
@@ -208,8 +208,8 @@ export const HospitalDetailModal: React.FC<HospitalDetailModalProps> = ({
               </div>
               <p className="text-[10px] text-[#6B7563] leading-tight">
                 {t(
-                  '* এটি সাধারণ ধারণামাত্র; চূড়ান্ত বিল হাসপাতালের ডিপার্টমেন্ট ও ডাক্তারের মূল্যায়নের ওপর নির্ভরশীল।',
-                  '* Indicative estimates only; final hospital billing depends on medical evaluation and ward selection.'
+                  '* এটি বাংলাদেশি টাকায় (৳) আনুমানিক ধারণামাত্র; চূড়ান্ত বিল হাসপাতালের ডিপার্টমেন্ট, ডাক্তারের মূল্যায়ন ও বিনিময় হারের ওপর নির্ভরশীল।',
+                  '* Indicative BDT (৳) estimates only; final hospital billing depends on medical evaluation, ward selection, and exchange rate.'
                 )}
               </p>
             </div>

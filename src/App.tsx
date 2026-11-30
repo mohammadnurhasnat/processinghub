@@ -43,6 +43,19 @@ const ServiceChecklistModal = lazy(() =>
 const WhatsAppConfirmModal = lazy(() =>
   import('./components/WhatsAppConfirmModal').then((m) => ({ default: m.WhatsAppConfirmModal }))
 );
+const MedicalInvitationModal = lazy(() =>
+  import('./components/MedicalInvitationModal').then((m) => ({ default: m.MedicalInvitationModal }))
+);
+
+const FEATURED_HOME_SERVICE_IDS = [
+  'tourist-visa',
+  'medical-visa',
+  'double-entry-visa',
+  'entry-visa',
+  'spouse-visa',
+  'visa-slot-booking',
+  'doctor-appointment',
+] as const;
 
 const PageSectionFallback: React.FC = () => (
   <div className="w-full max-w-6xl mx-auto px-4 py-16 flex items-center justify-center">
@@ -93,6 +106,9 @@ function matchServiceFromSubject(subject: string | undefined, language: Language
   if (lower.includes('slot') || lower.includes('স্লট')) {
     return services.find(s => s.id === 'visa-slot-booking' || s.isSlotBooking) || null;
   }
+  if (lower.includes('doctor') || lower.includes('ডক্টর') || lower.includes('ডাক্তার') || lower.includes('appointment') || lower.includes('অ্যাপয়েন্টমেন্ট')) {
+    return services.find(s => s.id === 'doctor-appointment') || null;
+  }
   if (lower.includes('ticket') || lower.includes('টিকেট') || lower.includes('টিকিট')) {
     return services.find(s => s.id === 'ticket-booking') || null;
   }
@@ -138,6 +154,7 @@ function AppContent() {
   const [activeServiceContextId, setActiveServiceContextId] = useState<string | null>(null);
   const [isForcedChatbotOpen, setIsForcedChatbotOpen] = useState(false);
   const [isQuickBookOpen, setIsQuickBookOpen] = useState(false);
+  const [isDoctorAppointmentOpen, setIsDoctorAppointmentOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [activeToolTab, setActiveToolTab] = useState<VisaToolTab>('calculator');
   const [deepLinkHospitalQuery, setDeepLinkHospitalQuery] = useState<string>('');
@@ -240,6 +257,7 @@ function AppContent() {
     if (pendingAgentHandoff) {
       setSelectedServiceId(null);
       setIsQuickBookOpen(false);
+      setIsDoctorAppointmentOpen(false);
       setIsMobileNavOpen(false);
       const matched = matchServiceFromSubject(pendingAgentHandoff.subject, language);
       if (matched) {
@@ -258,7 +276,7 @@ function AppContent() {
   }, [selectedService, language]);
 
   // Lock background scrolling completely when main full-screen modals are open
-  const isAnyModalOpen = Boolean(selectedService || isQuickBookOpen);
+  const isAnyModalOpen = Boolean(selectedService || isQuickBookOpen || isDoctorAppointmentOpen);
   useBodyScrollLock(isAnyModalOpen);
 
   // Scroll listener for sticky header background
@@ -277,6 +295,7 @@ function AppContent() {
       if (e.key === 'Escape') {
         setSelectedServiceId(null);
         setIsQuickBookOpen(false);
+        setIsDoctorAppointmentOpen(false);
         setIsMobileNavOpen(false);
       }
     };
@@ -298,11 +317,22 @@ function AppContent() {
     }, 100);
   };
 
-  // Global Search Bar result handlers
-  const handleSelectSearchService = useCallback((service: VisaService) => {
-    setSelectedServiceId(service.id);
+  const handleOpenServiceAction = useCallback((service: VisaService) => {
     setActiveServiceContextId(service.id);
+    if (service.id === 'doctor-appointment') {
+      setIsDoctorAppointmentOpen(true);
+      return;
+    }
+    setSelectedServiceId(service.id);
   }, []);
+
+  // Global Search Bar result handlers
+  const handleSelectSearchService = useCallback(
+    (service: VisaService) => {
+      handleOpenServiceAction(service);
+    },
+    [handleOpenServiceAction]
+  );
 
   const handleSelectSearchDestination = useCallback(
     (destQuery: string) => {
@@ -392,12 +422,9 @@ function AppContent() {
             <Hero />
             <HeroExtensionBar onJumpToTools={() => handleJumpToTools('calculator')} />
             <ServicesSection
-              previewLimit={6}
+              featuredServiceIds={FEATURED_HOME_SERVICE_IDS}
               onViewAllServices={() => handleNavigatePage('services')}
-              onOpenModal={(service) => {
-                setSelectedServiceId(service.id);
-                setActiveServiceContextId(service.id);
-              }}
+              onOpenModal={handleOpenServiceAction}
             />
             <CtaStrip />
           </>
@@ -406,12 +433,7 @@ function AppContent() {
         {/* 2. SERVICES PAGE (/services) */}
         {activePage === 'services' && (
           <div className="pt-20 sm:pt-24">
-            <ServicesSection
-              onOpenModal={(service) => {
-                setSelectedServiceId(service.id);
-                setActiveServiceContextId(service.id);
-              }}
-            />
+            <ServicesSection onOpenModal={handleOpenServiceAction} />
             <CtaStrip />
           </div>
         )}
@@ -507,6 +529,13 @@ function AppContent() {
           <ServiceChecklistModal
             service={selectedService}
             onClose={() => setSelectedServiceId(null)}
+          />
+        )}
+
+        {isDoctorAppointmentOpen && (
+          <MedicalInvitationModal
+            isOpen={isDoctorAppointmentOpen}
+            onClose={() => setIsDoctorAppointmentOpen(false)}
           />
         )}
 
